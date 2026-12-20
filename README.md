@@ -42,6 +42,21 @@ Incluye secciones adicionales sobre observabilidad, CI/CD, refactors estructural
 ---
 
 ## Arquitectura (Clean Architecture)
+
+```mermaid
+flowchart LR
+  PRES["Presentación (Skinny Controllers · Vistas)"]
+  APP["Aplicación (UseCases)"]
+  DOM["Dominio Puro (Entidades · DIP · FilesystemInterface)"]
+  INF["Infraestructura (JSON / MySQL · PHP-ML · Clientes IA)"]
+  MS["Microservicios (OpenAI · RAG PHP · Heatmap Python/Flask · TMDB)"]
+
+  PRES --> APP
+  APP --> DOM
+  APP --> INF
+  INF --> MS
+```
+
 La aplicación se organiza en cuatro capas con responsabilidades claras:
 
 - **Presentación:** controladores HTTP y vistas
